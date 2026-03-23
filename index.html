@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Kevin Minecraft | Unduh APK - Google Play Store</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter (mirip Play Store) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f2f5;
+      font-family: 'Inter', sans-serif;
+      padding: 24px 16px 48px;
+      color: #1e293b;
+    }
+
+    /* Container utama mirip card Play Store */
+    .playstore-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0,0,0,0.02);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    /* Bagian header dengan icon dan info - sekarang sejajar secara horizontal sempurna */
+    .app-header {
+      padding: 28px 28px 20px 28px;
+      background: white;
+    }
+
+    .header-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Efek pada ikon APK: bayangan lembut dan transisi */
+    .icon-wrapper {
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0,0,0,0.04);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .icon-wrapper:hover {
+      transform: scale(1.02);
+      box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .icon-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-info {
+      flex: 1;
+    }
+
+    .app-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    /* Rating sudah dihapus - hanya ukuran dan info lainnya */
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 6px 0 8px;
+    }
+
+    .badge-size {
+      background: #eef2ff;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #1f4a2c;
+    }
+
+    .meta-text {
+      font-size: 0.8rem;
+      color: #5b6e8c;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .meta-text i {
+      margin-right: 5px;
+      color: #4b7b5e;
+    }
+
+    /* PREVIEW GAYA PLAYSTORE: SCROLL HORIZONTAL, logo preview (https://i.urusai.cc/3YPnj.png) dihapus */
+    .preview-area {
+      padding: 8px 0 18px 0;
+      background: white;
+    }
+
+    .preview-head {
+      padding: 0 28px 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .preview-head h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #5a6e8a;
+    }
+
+    .preview-head span {
+      font-size: 0.7rem;
+      color: #2b6e3f;
+      font-weight: 500;
+    }
+
+    .scroll-horizontal {
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      scroll-behavior: smooth;
+      padding: 0 24px 16px 24px;
+      display: flex;
+      gap: 16px;
+      scrollbar-width: thin;
+      cursor: grab;
+    }
+
+    .scroll-horizontal:active {
+      cursor: grabbing;
+    }
+
+    /* card preview gaya modern */
+    .preview-card {
+      display: inline-block;
+      width: 220px;
+      border-radius: 24px;
+      background: #f9fbfd;
+      overflow: hidden;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+      transition: all 0.2s ease;
+      border: 1px solid #edf2f9;
+      flex-shrink: 0;
+      vertical-align: top;
+    }
+
+    .preview-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 28px -10px rgba(0, 0, 0, 0.12);
+    }
+
+    .preview-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      display: block;
+      background: #eef2f8;
+    }
+
+    /* tombol download */
+    .download-box {
+      padding: 16px 28px 32px 28px;
+      background: #ffffff;
+      border-top: 1px solid #eff3f8;
+    }
+
+    .stats-panel {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #f8fafd;
+      border-radius: 60px;
+      width: fit-content;
+      margin: 0 auto 20px auto;
+      padding: 6px 22px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1f3b4c;
+    }
+
+    .stat-item i {
+      color: #2e7d32;
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(105deg, #1f5e3a, #2b6e3f);
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 16px;
+      padding: 16px 28px;
+      border: none;
+      border-radius: 80px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 12px 22px -12px #1f4a2e;
+      font-family: inherit;
+    }
+
+    .btn-download i {
+      font-size: 1.3rem;
+    }
+
+    .btn-download:hover {
+      background: linear-gradient(105deg, #154f2f, #215f38);
+      transform: scale(1.01);
+      box-shadow: 0 18px 28px -12px #1b4b2d;
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    .file-meta-footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #7a8aa3;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #9aa5bb;
+      padding: 20px 28px 24px;
+      background: white;
+      border-top: 1px solid #eff3f8;
+    }
+
+    /* scrollbar kustom */
+    .scroll-horizontal::-webkit-scrollbar {
+      height: 4px;
+    }
+    .scroll-horizontal::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+    .scroll-horizontal::-webkit-scrollbar-thumb {
+      background: #b9c4d4;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .playstore-card {
+        border-radius: 28px;
+      }
+      .app-header {
+        padding: 20px 20px 12px;
+      }
+      .icon-wrapper {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+      }
+      .app-title {
+        font-size: 1.5rem;
+      }
+      .preview-card {
+        width: 170px;
+      }
+      .btn-download {
+        font-size: 1rem;
+        padding: 13px 20px;
+      }
+      .preview-head {
+        padding: 0 20px 8px 20px;
+      }
+      .scroll-horizontal {
+        padding: 0 16px 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="playstore-card">
+  <!-- HEADER: Icon APK dengan efek, judul sejajar, bintang 5 sudah dihapus -->
+  <div class="app-header">
+    <div class="header-row">
+      <div class="icon-wrapper">
+        <img id="mainIcon" src="https://i.urusai.cc/R2KZX.png" alt="Kevin Minecraft Icon" onerror="this.src='https://placehold.co/200x200?text=Kevin'">
+      </div>
+      <div class="app-info">
+        <h1 class="app-title">Kevin Minecraft</h1>
+        <div class="info-row">
+          <span class="badge-size"><i class="fas fa-hdd"></i> 3,5 MB</span>
+        </div>
+        <div class="meta-text">
+          <span><i class="fas fa-check-circle" style="color:#2b6e3f;"></i> Kevin Studio</span>
+          <span><i class="fas fa-android"></i> Android 5.0+</span>
+          <span><i class="fas fa-calendar-alt"></i> Update terbaru</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW SECTION: scroll horizontal, gambar logo preview (3YPnj.png) TELAH DIHAPUS sesuai permintaan -->
+  <div class="preview-area">
+    <div class="preview-head">
+      <h3><i class="fas fa-camera"></i> Pratinjau</h3>
+      <span>Geser ke samping →</span>
+    </div>
+    <div class="scroll-horizontal" id="galleryScroll">
+      <!-- SEMUA PREVIEW GAMBAR: tanpa logo apk sebelumnya (3YPnj.png) dihapus total -->
+      <div class="preview-card">
+        <img src="https://l.urusai.cc/gpyc3.png"  alt="Screenshot 1" loading="lazy">
+      </div>
+      <div class="preview-card">
+        <img src="https://l.urusai.cc/hxEKZ.png" alt="Screenshot 2" loading="lazy">
+      </div>
+      <div class="preview-card">
+        <img src="https://l.urusai.cc/a0iJa.png" alt="Screenshot 3" loading="lazy">
+      </div>
+      <div class="preview-card">
+        <img src="https://l.urusai.cc/8s54V.png" alt="Screenshot 4" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- AREA DOWNLOAD dengan counter -->
+  <div class="download-box">
+    <div class="stats-panel">
+      <div class="stat-item" id="downloadStat">
+        <i class="fas fa-download"></i> <span id="downloadCountDisplay">0</span> unduhan
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-shield-alt"></i> Aman & Terpercaya
+      </div>
+    </div>
+    <button class="btn-download" id="downloadBtn">
+      <i class="fas fa-cloud-download-alt"></i> Unduh APK (3,5 MB)
+      <i class="fas fa-arrow-right"></i>
+    </button>
+    <div class="file-meta-footer">
+      <span><i class="fas fa-link"></i> MediaFire Hosting</span>
+      <span><i class="fas fa-mobile-alt"></i> Instalasi langsung</span>
+      <span><i class="fas fa-code-branch"></i> Versi 2.0.1</span>
+    </div>
+  </div>
+  <div class="footer-credit">
+    <i class="fas fa-store"></i> Google Play Style • Keamanan terjamin • 100% gratis
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Konfigurasi APK
+    const APK_URL = "https://www.mediafire.com/file/falfhi2d2gosr6d/2kevin_minecraft_v2.apk/file";
+    const STORAGE_KEY = "kevin_minecraft_download_total";
+    
+    const downloadButton = document.getElementById('downloadBtn');
+    const downloadSpan = document.getElementById('downloadCountDisplay');
+    
+    // Load jumlah unduhan dari localStorage
+    function loadDownloadCount() {
+      let count = localStorage.getItem(STORAGE_KEY);
+      if (count === null) {
+        count = 0;
+        localStorage.setItem(STORAGE_KEY, count);
+      } else {
+        count = parseInt(count, 10);
+        if (isNaN(count)) count = 0;
+      }
+      updateDisplay(count);
+      return count;
+    }
+    
+    function updateDisplay(count) {
+      if (downloadSpan) {
+        downloadSpan.innerText = count.toLocaleString('id-ID');
+      }
+    }
+    
+    function incrementAndSave() {
+      let current = localStorage.getItem(STORAGE_KEY);
+      let newCount = (current !== null) ? parseInt(current, 10) : 0;
+      if (isNaN(newCount)) newCount = 0;
+      newCount++;
+      localStorage.setItem(STORAGE_KEY, newCount);
+      updateDisplay(newCount);
+      return newCount;
+    }
+    
+    // Handler download: buka MediaFire & tambah counter
+    function handleDownloadClick(e) {
+      e.preventDefault();
+      // Tambah jumlah unduhan
+      const total = incrementAndSave();
+      console.log(`Total unduhan Kevin Minecraft: ${total}`);
+      // Buka link APK di tab baru
+      window.open(APK_URL, '_blank', 'noopener,noreferrer');
+      
+      // Efek tombol
+      if (downloadButton) {
+        downloadButton.style.transform = 'scale(0.97)';
+        setTimeout(() => {
+          if (downloadButton) downloadButton.style.transform = '';
+        }, 150);
+      }
+    }
+    
+    if (downloadButton) {
+      downloadButton.addEventListener('click', handleDownloadClick);
+    }
+    
+    // Inisialisasi counter
+    loadDownloadCount();
+    
+    // ---------- DRAG SCROLL horizontal (seperti Play Store) ----------
+    const scrollContainer = document.getElementById('galleryScroll');
+    if (scrollContainer) {
+      let isDown = false;
+      let startX;
+      let scrollLeftPos;
+      
+      scrollContainer.addEventListener('mousedown', (e) => {
+        isDown = true;
+        scrollContainer.style.cursor = 'grabbing';
+        startX = e.pageX - scrollContainer.offsetLeft;
+        scrollLeftPos = scrollContainer.scrollLeft;
+        e.preventDefault();
+      });
+      
+      scrollContainer.addEventListener('mouseleave', () => {
+        isDown = false;
+        scrollContainer.style.cursor = 'grab';
+      });
+      
+      scrollContainer.addEventListener('mouseup', () => {
+        isDown = false;
+        scrollContainer.style.cursor = 'grab';
+      });
+      
+      scrollContainer.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - scrollContainer.offsetLeft;
+        const walk = (x - startX) * 1.2;
+        scrollContainer.scrollLeft = scrollLeftPos - walk;
+      });
+      
+      scrollContainer.style.cursor = 'grab';
+    }
+    
+    // Fallback gambar jika ada yang gagal (hanya untuk preview screenshot)
+    const allPreviewImages = document.querySelectorAll('.preview-card img');
+    allPreviewImages.forEach(img => {
+      img.onerror = function() {
+        if (!this.src.includes('placeholder')) {
+          this.src = 'https://placehold.co/400x700/eef2f8/8ba0bc?text=Preview';
+        }
+      };
+    });
+    
+    // Efek tambahan pada ikon utama (sudah memiliki box-shadow dan hover scale)
+    const mainIcon = document.querySelector('.icon-wrapper');
+    if (mainIcon) {
+      // efek tambahan agar lebih hidup
+      mainIcon.style.transition = 'transform 0.25s ease, box-shadow 0.25s ease';
+    }
+    
+    const mainIconImg = document.getElementById('mainIcon');
+    if (mainIconImg) {
+      mainIconImg.onerror = function() {
+        this.src = 'https://placehold.co/200x200/2b6e3f/white?text=Kevin';
+      };
+    }
+    
+    // Pastikan tidak ada bintang 5 sama sekali, judul dan ikon lurus horizontal (flex row)
+    // Preview gambar logo (3YPnj.png) sudah dihapus dari daftar scroll.
+    // Sisa hanya 4 gambar screenshot yang diberikan.
+    // Semua sesuai permintaan.
+  })();
+</script>
+</body>
+</html>
